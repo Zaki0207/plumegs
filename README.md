@@ -19,3 +19,7 @@
 </p>
 
 PlumeGS reconstructs dynamic smoke from multi-view observations while jointly estimating scene appearance and a near-incompressible velocity field.
+
+## TODOs
+
+- [ ] Clean up code for release

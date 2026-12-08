@@ -1,0 +1,703 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta
+      name="description"
+      content="PlumeGS: Deriving Physics-Aware Gaussian Lifecycles from Fluid Transport for Dynamic Smoke Reconstruction (AAAI 2027)."
+    />
+    <meta
+      property="og:title"
+      content="PlumeGS: Physics-Aware Dynamic Smoke Reconstruction"
+    />
+    <meta
+      property="og:description"
+      content="Deriving Physics-Aware Gaussian Lifecycles from Fluid Transport for Dynamic Smoke Reconstruction. AAAI 2027."
+    />
+    <meta property="og:url" content="https://zaki0207.github.io/plumegs/" />
+    <meta property="og:image" content="https://zaki0207.github.io/plumegs/images/og.png" />
+    <meta property="og:type" content="website" />
+    <title>
+      PlumeGS: Deriving Physics-Aware Gaussian Lifecycles from Fluid Transport
+      for Dynamic Smoke Reconstruction
+    </title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600&family=Plus+Jakarta+Sans:wght@500;600;700;800&display=swap"
+      rel="stylesheet"
+    />
+    <link rel="canonical" href="https://zaki0207.github.io/plumegs/" />
+    <link rel="stylesheet" href="styles.css" />
+  </head>
+  <body id="top">
+    <nav class="site-nav" aria-label="Primary navigation">
+      <div class="nav-inner">
+        <a class="nav-brand" href="#top">
+          Plume<span>GS</span>
+        </a>
+        <div class="nav-links">
+          <a href="#highlights">Highlights</a>
+          <a href="#abstract">Abstract</a>
+          <a href="#method">Method</a>
+          <a href="#results">Results</a>
+          <a href="#full-video">Video</a>
+          <a href="#evaluation">Evaluation</a>
+          <a href="#citation">BibTeX</a>
+        </div>
+      </div>
+    </nav>
+
+    <main class="project-page">
+      <header class="hero" aria-labelledby="project-title">
+        <div class="hero-haze" aria-hidden="true"></div>
+        <div class="hero-inner">
+          <div class="venue-badge">
+            <span class="venue-dot" aria-hidden="true"></span>
+            <span>AAAI 2027</span>
+          </div>
+
+          <h1 id="project-title" class="project-title">
+            <span class="project-name">Plume<span>GS</span>:</span>
+            <span class="project-subtitle">
+              Deriving Physics-Aware Gaussian Lifecycles from Fluid Transport
+              for Dynamic Smoke Reconstruction
+            </span>
+          </h1>
+
+          <div class="author-block" aria-label="Authors and affiliations">
+            <ul class="author-list">
+              <li>Ziyu Zhao<sup>1,2,*</sup></li>
+              <li>Sifan Zhou<sup>1,2,3,*</sup></li>
+              <li>Weiqi Chen<sup>1,2</sup></li>
+              <li>Yinchu Wang<sup>1,2</sup></li>
+              <li>Xiaobo Lu<sup>1,2,&dagger;</sup></li>
+            </ul>
+
+            <ul class="affiliation-list">
+              <li>
+                <sup>1</sup>School of Automation, Southeast University, Nanjing,
+                China
+              </li>
+              <li>
+                <sup>2</sup>Key Laboratory of Measurement and Control of Complex
+                Systems of Engineering, Ministry of Education
+              </li>
+              <li><sup>3</sup>UniX AI, Suzhou, China</li>
+            </ul>
+
+            <p class="author-notes">
+              <span><sup>*</sup>Equal contribution</span>
+              <span class="note-sep" aria-hidden="true">&middot;</span>
+              <span><sup>&dagger;</sup>Corresponding author</span>
+            </p>
+          </div>
+
+          <div class="hero-actions">
+            <a class="action-pill action-pill-primary" href="#highlights">
+              <svg
+                viewBox="0 0 20 20"
+                fill="currentColor"
+                aria-hidden="true"
+              >
+                <path
+                  d="M6.3 4.84A1 1 0 0 1 7.8 4l8.4 5.16a1 1 0 0 1 0 1.68L7.8 16a1 1 0 0 1-1.5-.84V4.84Z"
+                />
+              </svg>
+              <span>Visual Highlights</span>
+            </a>
+            <a class="action-pill" href="#full-video">
+              <svg
+                viewBox="0 0 20 20"
+                fill="none"
+                stroke="currentColor"
+                stroke-width="1.6"
+                aria-hidden="true"
+              >
+                <rect x="2.5" y="4" width="15" height="12" rx="2.5" />
+                <path d="M8.5 8v4l3.5-2-3.5-2Z" fill="currentColor" stroke="none" />
+              </svg>
+              <span>Full Video</span>
+            </a>
+            <a class="action-pill" href="#method">
+              <svg
+                viewBox="0 0 20 20"
+                fill="none"
+                stroke="currentColor"
+                stroke-width="1.6"
+                aria-hidden="true"
+              >
+                <rect x="2.5" y="3.5" width="5.5" height="5.5" rx="1.2" />
+                <rect x="12" y="3.5" width="5.5" height="5.5" rx="1.2" />
+                <rect x="7.25" y="11" width="5.5" height="5.5" rx="1.2" />
+                <path d="M8 6.25h4M10 9v2" />
+              </svg>
+              <span>Method</span>
+            </a>
+            <a class="action-pill" href="#evaluation">
+              <svg
+                viewBox="0 0 20 20"
+                fill="none"
+                stroke="currentColor"
+                stroke-width="1.6"
+                aria-hidden="true"
+              >
+                <path d="M3.5 16.5h13" stroke-linecap="round" />
+                <rect x="4.5" y="10" width="2.5" height="6.5" rx="0.6" />
+                <rect x="8.75" y="6.5" width="2.5" height="10" rx="0.6" />
+                <rect x="13" y="3.5" width="2.5" height="13" rx="0.6" />
+              </svg>
+              <span>Benchmarks</span>
+            </a>
+            <a class="action-pill" href="#citation">
+              <svg
+                viewBox="0 0 20 20"
+                fill="none"
+                stroke="currentColor"
+                stroke-width="1.6"
+                aria-hidden="true"
+              >
+                <path
+                  d="M6.5 6.5 3 10l3.5 3.5M13.5 6.5 17 10l-3.5 3.5M11.2 4.5 8.8 15.5"
+                  stroke-linecap="round"
+                  stroke-linejoin="round"
+                />
+              </svg>
+              <span>BibTeX</span>
+            </a>
+          </div>
+        </div>
+      </header>
+
+      <section
+        id="highlights"
+        class="cinema-section highlight-band"
+        aria-labelledby="highlights-heading"
+      >
+        <div class="wide-container">
+          <header class="section-heading cinema-heading">
+            <span class="section-eyebrow">01 &middot; Visual Highlights</span>
+            <h2 id="highlights-heading">Dynamic smoke reconstruction</h2>
+            <p class="section-lead">
+              Physics-coupled Gaussian transport and lifecycle evolution recover
+              crisp plume structures and obstacle occlusions without auxiliary
+              masks.
+            </p>
+            <div class="playback-bar">
+              <button
+                type="button"
+                id="toggle-highlights-playback"
+                class="cinema-toggle"
+                aria-pressed="false"
+              >
+                <span class="toggle-dot" aria-hidden="true"></span>
+                <span class="toggle-label">Pause highlight loops</span>
+              </button>
+            </div>
+          </header>
+
+          <div class="highlight-grid">
+            <article class="video-card featured">
+              <div class="video-shell">
+                <video
+                  autoplay
+                  controls
+                  loop
+                  muted
+                  playsinline
+                  preload="metadata"
+                  poster="images/core-reconstruction.jpg"
+                  data-autoloop="true"
+                  aria-label="Core reconstruction results"
+                >
+                  <source
+                    src="videos/core-reconstruction.mp4"
+                    type="video/mp4"
+                  />
+                </video>
+              </div>
+              <div class="video-meta">
+                <div class="video-meta-top">
+                  <h3>Core reconstruction</h3>
+                  <span class="duration-pill">0:16</span>
+                </div>
+                <p>
+                  Clean static&ndash;dynamic separation around obstacles without
+                  masks or smoke-free references.
+                </p>
+              </div>
+            </article>
+
+            <article class="video-card featured">
+              <div class="video-shell">
+                <video
+                  autoplay
+                  controls
+                  loop
+                  muted
+                  playsinline
+                  preload="metadata"
+                  poster="images/novel-view-reconstruction.jpg"
+                  data-autoloop="true"
+                  aria-label="Novel-view reconstruction results"
+                >
+                  <source
+                    src="videos/novel-view-reconstruction.mp4"
+                    type="video/mp4"
+                  />
+                </video>
+              </div>
+              <div class="video-meta">
+                <div class="video-meta-top">
+                  <h3>Novel-view reconstruction</h3>
+                  <span class="duration-pill">0:08</span>
+                </div>
+                <p>
+                  Faithful volumetric density and sharp obstacle occlusion from
+                  held-out test viewpoints.
+                </p>
+              </div>
+            </article>
+
+            <article class="video-card featured">
+              <div class="video-shell">
+                <video
+                  autoplay
+                  controls
+                  loop
+                  muted
+                  playsinline
+                  preload="metadata"
+                  poster="images/novel-free-viewpoint-rendering.jpg"
+                  data-autoloop="true"
+                  aria-label="Novel free-viewpoint rendering results"
+                >
+                  <source
+                    src="videos/novel-free-viewpoint-rendering.mp4"
+                    type="video/mp4"
+                  />
+                </video>
+              </div>
+              <div class="video-meta">
+                <div class="video-meta-top">
+                  <h3>Novel free-viewpoint rendering</h3>
+                  <span class="duration-pill">0:04</span>
+                </div>
+                <p>
+                  Temporally coherent 3D smoke geometry along continuous
+                  free-camera trajectories.
+                </p>
+              </div>
+            </article>
+
+            <article class="video-card featured">
+              <div class="video-shell">
+                <video
+                  autoplay
+                  controls
+                  loop
+                  muted
+                  playsinline
+                  preload="metadata"
+                  poster="images/input-views.jpg"
+                  data-autoloop="true"
+                  aria-label="Synchronized input views"
+                >
+                  <source src="videos/input-views.mp4" type="video/mp4" />
+                </video>
+              </div>
+              <div class="video-meta">
+                <div class="video-meta-top">
+                  <h3>Synchronized input views</h3>
+                  <span class="duration-pill">0:05</span>
+                </div>
+                <p>
+                  Multi-view RGB observations capturing smoke interacting with
+                  complex static geometry.
+                </p>
+              </div>
+            </article>
+          </div>
+        </div>
+      </section>
+
+      <section
+        id="abstract"
+        class="paper-section abstract-section"
+        aria-labelledby="abstract-heading"
+      >
+        <div class="text-container">
+          <header class="section-heading compact-heading">
+            <span class="section-eyebrow">02 &middot; Overview</span>
+            <h2 id="abstract-heading">Abstract</h2>
+          </header>
+          <p class="abstract-copy">
+            Reconstructing dynamic smoke is challenging because it lacks a
+            persistent surface or stable shape, undergoes complex topology
+            changes, and offers only weak visual cues. Many dynamic Gaussian
+            methods deform temporally shared primitives or adapt their capacity
+            using photometric cues, without explicitly coupling lifecycle
+            updates to smoke transport. This mismatch can lead to excessive
+            Gaussian stretching and abrupt opacity changes as the smoke evolves.
+            We present <strong>PlumeGS</strong>, a physics-aware Gaussian
+            splatting framework that derives lifecycle decisions from
+            fluid-transport states while jointly reconstructing scene appearance
+            and a velocity field. Our approach comprises three components: (1)
+            an adaptive static&ndash;dynamic decomposition emerges from
+            asymmetric competition in three-dimensional space, isolating the
+            dynamic smoke from static obstacles without masks or smoke-free
+            references; (2) a physics-aware lifecycle drives dynamic Gaussians
+            to undergo birth, split, merge, and fade according to physically
+            motivated criteria; and (3) transport-consistent evolution advects
+            all states along a learned near-incompressible velocity field that
+            respects fluid physics. By coupling continuous transport with
+            discrete lifecycle adaptation, PlumeGS reallocates primitives as
+            smoke evolves. Experiments on synthetic and real smoke scenes show
+            that PlumeGS significantly improves visual fidelity and physical
+            consistency over prior methods, especially when the smoke interacts
+            with static obstacles or exhibits large changes in spatial density
+            support.
+          </p>
+        </div>
+
+        <div class="wide-container">
+          <div class="pillar-grid" aria-label="Core contributions">
+            <article class="pillar-card">
+              <span class="pillar-index">01</span>
+              <h3>Adaptive static&ndash;dynamic decomposition</h3>
+              <p>
+                Asymmetric 3D spatial competition cleanly separates evolving
+                smoke from static obstacles without segmentation masks or
+                smoke-free references.
+              </p>
+            </article>
+            <article class="pillar-card">
+              <span class="pillar-index">02</span>
+              <h3>Physics-aware Gaussian lifecycle</h3>
+              <p>
+                Fluid-transport states trigger primitive birth, split, merge,
+                and fade under mass conservation, preventing stretching and
+                opacity artifacts.
+              </p>
+            </article>
+            <article class="pillar-card">
+              <span class="pillar-index">03</span>
+              <h3>Transport-consistent evolution</h3>
+              <p>
+                Primitives advect along a curl-parameterized near-incompressible
+                velocity field (&nabla;&middot;u&nbsp;&equiv;&nbsp;0) for
+                physically coherent motion.
+              </p>
+            </article>
+          </div>
+        </div>
+      </section>
+
+      <section
+        id="method"
+        class="paper-section method-section"
+        aria-labelledby="method-heading"
+      >
+        <div class="wide-container">
+          <header class="section-heading">
+            <span class="section-eyebrow">03 &middot; Architecture</span>
+            <h2 id="method-heading">Method overview</h2>
+          </header>
+
+          <figure class="method-figure">
+            <button
+              type="button"
+              id="method-zoom-trigger"
+              class="method-frame"
+              aria-label="Inspect full-resolution PlumeGS method overview"
+            >
+              <img
+                src="images/method-overview.png"
+                alt="PlumeGS framework: adaptive static-dynamic decomposition, a physics-aware Gaussian lifecycle, and transport-consistent Gaussian evolution."
+                width="3470"
+                height="1308"
+              />
+              <span class="zoom-hint" aria-hidden="true">
+                Click to inspect full resolution
+              </span>
+            </button>
+            <figcaption class="method-caption">
+              <strong>Framework overview.</strong> Given multi-view dynamic
+              observations, PlumeGS jointly performs (A) asymmetric
+              static&ndash;dynamic Gaussian decomposition, (B) mass-conserving
+              physics-aware lifecycle adaptation (birth, merge, split, fade),
+              and (C) transport-consistent evolution along a curl-parameterized
+              near-incompressible velocity field.
+            </figcaption>
+          </figure>
+        </div>
+      </section>
+
+      <section
+        id="results"
+        class="cinema-section results-section"
+        aria-labelledby="results-heading"
+      >
+        <div class="wide-container">
+          <header class="section-heading cinema-heading">
+            <span class="section-eyebrow">04 &middot; Diverse Scenes</span>
+            <h2 id="results-heading">Additional results</h2>
+            <p class="section-lead">
+              Qualitative novel-view reconstructions across multi-color
+              synthetic plumes, real captured obstacle interactions, and
+              turbulent boundary flows.
+            </p>
+          </header>
+
+          <div class="additional-grid">
+            <article class="video-card">
+              <div class="video-shell">
+                <video
+                  controls
+                  playsinline
+                  preload="metadata"
+                  poster="images/double-plume.jpg"
+                  aria-label="Double Plume reconstruction"
+                >
+                  <source src="videos/double-plume.mp4" type="video/mp4" />
+                </video>
+              </div>
+              <div class="video-meta">
+                <div class="video-meta-top">
+                  <h3>Double Plume</h3>
+                  <span class="duration-pill">0:08</span>
+                </div>
+                <p>
+                  Colliding two-color synthetic jets with complex turbulent
+                  mixing and topology splitting.
+                </p>
+              </div>
+            </article>
+
+            <article class="video-card">
+              <div class="video-shell">
+                <video
+                  controls
+                  playsinline
+                  preload="metadata"
+                  poster="images/fluidnexus-ball.jpg"
+                  aria-label="FluidNexus Ball reconstruction"
+                >
+                  <source src="videos/fluidnexus-ball.mp4" type="video/mp4" />
+                </video>
+              </div>
+              <div class="video-meta">
+                <div class="video-meta-top">
+                  <h3>FluidNexus Ball</h3>
+                  <span class="duration-pill">0:16</span>
+                </div>
+                <p>
+                  Real-world rising smoke wrapping around a suspended reflective
+                  spherical obstacle.
+                </p>
+              </div>
+            </article>
+
+            <article class="video-card">
+              <div class="video-shell">
+                <video
+                  controls
+                  playsinline
+                  preload="metadata"
+                  poster="images/sphere.jpg"
+                  aria-label="Sphere reconstruction"
+                >
+                  <source src="videos/sphere.mp4" type="video/mp4" />
+                </video>
+              </div>
+              <div class="video-meta">
+                <div class="video-meta-top">
+                  <h3>Sphere</h3>
+                  <span class="duration-pill">0:06</span>
+                </div>
+                <p>
+                  Dense plume enveloping a solid sphere with crisp volumetric
+                  shading and occlusion.
+                </p>
+              </div>
+            </article>
+          </div>
+        </div>
+      </section>
+
+      <section
+        id="full-video"
+        class="cinema-section full-video-section"
+        aria-labelledby="full-video-heading"
+      >
+        <div class="full-video-container">
+          <header class="section-heading cinema-heading">
+            <span class="section-eyebrow">05 &middot; Project Showcase</span>
+            <h2 id="full-video-heading">Full video</h2>
+            <p class="section-lead">
+              Complete walkthrough covering method motivation, visual
+              comparisons against baselines, and real-world scenes.
+            </p>
+          </header>
+          <div class="video-shell full-video-shell">
+            <video
+              controls
+              playsinline
+              preload="metadata"
+              poster="images/og.png"
+              aria-label="Complete PlumeGS project video"
+            >
+              <source src="videos/full-showcase.mp4" type="video/mp4" />
+            </video>
+          </div>
+        </div>
+      </section>
+
+      <section
+        id="evaluation"
+        class="paper-section evaluation-section"
+        aria-labelledby="evaluation-heading"
+      >
+        <div class="wide-container">
+          <header class="section-heading">
+            <span class="section-eyebrow"
+              >06 &middot; Quantitative Evaluation</span
+            >
+            <h2 id="evaluation-heading">Benchmark comparisons</h2>
+            <p class="section-lead light-lead">
+              Hover any method across charts to compare its performance
+              simultaneously across visual quality, physical consistency, and
+              runtime efficiency.
+            </p>
+          </header>
+
+          <div class="kpi-strip" aria-label="Headline benchmark highlights">
+            <div class="kpi-card">
+              <span class="kpi-label">Synthetic PSNR</span>
+              <strong class="kpi-value">29.31 <small>dB</small></strong>
+              <span class="kpi-delta">+2.13 dB vs. 2nd best</span>
+            </div>
+            <div class="kpi-card">
+              <span class="kpi-label">Real-Scene PSNR</span>
+              <strong class="kpi-value">27.92 <small>dB</small></strong>
+              <span class="kpi-delta">+3.51 dB vs. 2nd best</span>
+            </div>
+            <div class="kpi-card">
+              <span class="kpi-label"
+                >Divergence
+                <span class="math-preserve">|&nabla;&middot;u|</span></span
+              >
+              <strong class="kpi-value">0.0013</strong>
+              <span class="kpi-delta">11.2&times; lower on Synthetic</span>
+            </div>
+            <div class="kpi-card">
+              <span class="kpi-label">Training Time</span>
+              <strong class="kpi-value">0.79 <small>hrs</small></strong>
+              <span class="kpi-delta">4.7&times; faster than FluidNexus</span>
+            </div>
+          </div>
+
+          <div
+            id="evaluation-tabs"
+            class="evaluation-tabs"
+            role="tablist"
+            aria-label="Evaluation benchmarks"
+          ></div>
+          <div id="evaluation-datasets" class="evaluation-datasets"></div>
+        </div>
+      </section>
+
+      <section
+        id="citation"
+        class="paper-section citation-section"
+        aria-labelledby="citation-heading"
+      >
+        <div class="text-container">
+          <header class="section-heading compact-heading">
+            <span class="section-eyebrow">07 &middot; Reference</span>
+            <h2 id="citation-heading">Citation</h2>
+          </header>
+
+          <div class="citation-card">
+            <div class="citation-toolbar">
+              <span class="citation-label">BibTeX</span>
+              <button
+                type="button"
+                id="copy-bibtex-btn"
+                class="copy-btn"
+                aria-label="Copy BibTeX citation"
+              >
+                Copy BibTeX
+              </button>
+            </div>
+            <pre id="bibtex-code"><code>@inproceedings{zhao2027plumegs,
+  title     = {PlumeGS: Deriving Physics-Aware Gaussian Lifecycles from Fluid Transport for Dynamic Smoke Reconstruction},
+  author    = {Zhao, Ziyu and Zhou, Sifan and Chen, Weiqi and Wang, Yinchu and Lu, Xiaobo},
+  booktitle = {Proceedings of the AAAI Conference on Artificial Intelligence (AAAI)},
+  year      = {2027}
+}</code></pre>
+          </div>
+        </div>
+      </section>
+    </main>
+
+    <footer class="site-footer">
+      <div class="wide-container footer-inner">
+        <div class="footer-meta">
+          <p class="footer-title">
+            <strong>Plume<span>GS</span></strong> &middot; AAAI 2027
+          </p>
+          <p class="footer-ack">
+            Supported by the Frontier Technologies R&amp;D Program of Jiangsu
+            (No. BF2024060) and the National Natural Science Foundation of China
+            (No. 62271143). Computing resources provided by the Big Data
+            Computing Center of Southeast University.
+          </p>
+        </div>
+        <a class="back-to-top" href="#top">Back to top &uarr;</a>
+      </div>
+    </footer>
+
+    <div
+      id="lightbox"
+      class="lightbox"
+      role="dialog"
+      aria-modal="true"
+      aria-label="Full-resolution method overview"
+      hidden
+    >
+      <div class="lightbox-backdrop" data-close-lightbox></div>
+      <div class="lightbox-dialog">
+        <div class="lightbox-toolbar">
+          <span class="lightbox-title">PlumeGS &middot; Method Overview</span>
+          <div class="lightbox-actions">
+            <a
+              class="lightbox-link"
+              href="images/method-overview.png"
+              target="_blank"
+              rel="noreferrer"
+              >Open raw image &nearr;</a
+            >
+            <button
+              type="button"
+              class="lightbox-close"
+              data-close-lightbox
+              aria-label="Close full-resolution view"
+            >
+              &times;
+            </button>
+          </div>
+        </div>
+        <div class="lightbox-stage">
+          <img
+            src="images/method-overview.png"
+            alt="Full-resolution PlumeGS method overview"
+          />
+        </div>
+      </div>
+    </div>
+
+    <script src="evaluation.js"></script>
+  </body>
+</html>

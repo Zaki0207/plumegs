@@ -1,9 +1,7 @@
 <h1 align="center">PlumeGS: Deriving Physics-Aware Gaussian Lifecycles from Fluid Transport for Dynamic Smoke Reconstruction</h1>
 
 <p align="center">
-  Ziyu Zhao<sup>*</sup> · Sifan Zhou<sup>*</sup> · Weiqi Chen · Yinchu Wang · Xiaobo Lu<sup>†</sup>
-  <br>
-  <sub>* Equal contribution · † Corresponding author</sub>
+  Ziyu Zhao · Sifan Zhou · Weiqi Chen · Yinchu Wang · Xiaobo Lu
 </p>
 
 <p align="center"><strong>AAAI 2027</strong></p>

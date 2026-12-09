@@ -269,8 +269,7 @@ button {
 }
 
 .author-list sup,
-.affiliation-list sup,
-.author-notes sup {
+.affiliation-list sup {
   margin-left: 0.12em;
   color: var(--mint-bright);
   font-size: 0.68em;
@@ -288,21 +287,6 @@ button {
 .affiliation-list sup {
   margin-left: 0;
   margin-right: 0.25em;
-}
-
-.author-notes {
-  display: flex;
-  flex-wrap: wrap;
-  justify-content: center;
-  align-items: center;
-  gap: 0.25rem 0.55rem;
-  margin: 0.7rem 0 0;
-  color: #8c9e96;
-  font-size: 0.79rem;
-}
-
-.note-sep {
-  opacity: 0.5;
 }
 
 /* Action Pills */
